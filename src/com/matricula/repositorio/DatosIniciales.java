@@ -18,7 +18,9 @@ public class DatosIniciales {
         // Crear estudiante de prueba (Grupo Boecio)
         Estudiante e1 = new Estudiante("76543210", "Randal", "Mejía", "randal@unsa.edu.pe", "1234", "20240001");
         BaseDatosMemoria.guardarEstudiante(e1);
-        
+        Estudiante e2 = new Estudiante("60655367", "Dallin", "Lopez", "dlopezp@unsa.edu.pe", "1234", "20240002");
+        BaseDatosMemoria.guardarEstudiante(e2);
+
         System.out.println(">> Datos iniciales de prueba cargados correctamente en memoria.");
     }
 }
