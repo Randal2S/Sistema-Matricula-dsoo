@@ -26,6 +26,16 @@ public class MatriculaServicio {
             System.out.println("Error: No se encontro el estudiante en la matricula.");
             return false;
         }
+        
+        for(DetalleMatricula detalle : matricula.getDetalles()){
+            curso cursoMatriculado = detalle.getSeccion().getCurso();
+
+            if(cursoMatriculado != null && 
+               cursoMatriculado.getCodigoCurso().equals(cursoSolicitado.getCodigoCurso())){
+               System.out.println("Error: El estudiante en este curso ya esta matriculado.");
+               return false;
+            }
+        }
 
         if (seccion.getVacantesDisponibles() <= 0) {
             System.out.println("Error: No hay vacantes disponibles en la seccion " + seccion.getCodigoSeccion());
