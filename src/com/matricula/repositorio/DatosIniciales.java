@@ -21,6 +21,16 @@ public class DatosIniciales {
         Estudiante e2 = new Estudiante("60655367", "Dallin", "Lopez", "dlopezp@unsa.edu.pe", "1234", "20240002");
         BaseDatosMemoria.guardarEstudiante(e2);
 
+        Profesor profesor = new Profesor("66774411", "Guido", "Anco", "GuidoA@unsa.edu.pe", "4321", "20240002","Ingenieria de Sistemas");
+        BaseDatosMemoria.guardarUsuario(p1);
+
+        Seccion seccionAlgoritmia = new Seccion("SEC-102-A",Algoritmia,profesor,30);
+        seccionAlgoritmia.agregarHorario(new Horario(0,8,10);
+        BaseDatosMemoria.guardarSeccion(seccionAlgoritmia);
+        Seccion seccionDSOO = new Seccion("SEC-201-A",dsoo,profesor,25);
+        seccionDSOO.agregarHorario(new Horario(1,10,12);
+        BaseDatosMemoria.guardarSeccion(seccionDSOO);
+
         System.out.println(">> Datos iniciales de prueba cargados correctamente en memoria.");
     }
 }
