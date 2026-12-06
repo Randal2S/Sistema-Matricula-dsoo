@@ -16,13 +16,17 @@ public class ValidadorHorario {
 
         for (Horario nuevo : nuevosHorarios) {
             int dia = nuevo.getDiaIndice();
-            for (int hora = nuevo.getHoraInicio(); hora < nuevo.getHoraFin(); hora++) {
+            int horaInicio = nuevo.getHoraInicio();
+            int horaFin = nuevo.getHoraFin();
+            
+            for (int hora = horaInicio; hora < horaFin; hora++) {
                 if (dia >= 0 && dia < DIAS && hora >= 0 && hora < HORAS) {
                     if (ocupacion[dia][hora]) {
                         return true;
                     }
                 }
             }
+            marcarOcupacion(ocupacion, nuevo);
         }
         return false;
     }
