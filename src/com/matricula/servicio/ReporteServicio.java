@@ -49,4 +49,51 @@ public class ReporteServicio {
 
         return reporte;
     }
+    public String generarActaNotas(Matricula matricula) {
+
+        if (matricula == null) {
+            return "No se encontro la matricula.";
+        }
+
+        String reporte = "========== ACTA DE NOTAS ==========\n";
+
+        reporte += "Estudiante: "+ matricula.getEstudiante().getNombres() + " "
+                + matricula.getEstudiante().getApellidos() + "\n";
+
+        reporte += "Codigo: "+ matricula.getEstudiante().getCodigoEstudiante() + "\n\n";
+
+        reporte += "CURSOS Y CALIFICACIONES\n";
+
+        EvaluacionServicio evaluacion = new EvaluacionServicio();
+
+        boolean hayNotas = false;
+
+        for (DetalleMatricula detalle : matricula.getDetalles()) {
+
+            if (detalle.getEstado() == EstadoMatricula.APROBADO|| detalle.getEstado() == EstadoMatricula.DESAPROBADO) {
+
+                double promedio = evaluacion.calcularPromedio(detalle);
+
+                reporte += "\nCurso: "+ detalle.getSeccion().getCurso().getNombre();
+
+                reporte += "\nNota parcial: " + detalle.getNotaParcial();
+
+                reporte += "\nNota final: " + detalle.getNotaFinal();
+
+                reporte += "\nPromedio: " + promedio;
+
+                reporte += "\nEstado: " + detalle.getEstado() + "\n";
+
+                hayNotas = true;
+            }
+        }
+
+        if (!hayNotas) {
+            reporte += "No hay cursos con notas registradas.\n";
+        }
+
+        reporte += "\n===================================";
+
+        return reporte;
+    }    
 }
