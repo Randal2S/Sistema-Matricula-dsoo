@@ -8,12 +8,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.matricula.modelo.Matricula;
 
 public class BaseDatosMemoria {
     private static Map<String, Curso> cursos = new HashMap<>();
     private static Map<String, Estudiante> estudiantes = new HashMap<>();
     private static Map<String, Persona> usuarios = new HashMap<>();
     private static Map<String, Seccion> secciones = new HashMap<>();
+    private static Map<String, Matricula> matriculas = new HashMap<>();
 
     public static void guardarCurso(Curso curso) {
         cursos.put(curso.getCodigoCurso(), curso);
@@ -50,5 +52,16 @@ public class BaseDatosMemoria {
 
     public static List<Seccion> listarSecciones() {
         return new ArrayList<>(secciones.values());
+    }
+    public static void guardarMatricula(Matricula matricula) {
+        matriculas.put(matricula.getIdMatricula(), matricula);
+    }
+
+    public static Matricula buscarMatricula(String codigo) {
+        return matriculas.get(codigo);
+    }
+
+    public static List<Matricula> listarMatriculas() {
+        return new ArrayList<>(matriculas.values());
     }
 }
