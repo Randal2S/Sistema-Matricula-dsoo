@@ -28,20 +28,28 @@ public class EstudianteFrame extends JFrame {
     private JTable tablaSecciones;
     private DefaultTableModel modeloTabla;
     private JLabel lblCreditos;
+    private LoginFrame loginFrame;
 
-    public EstudianteFrame(Estudiante estudiante) {
+    public EstudianteFrame(Estudiante estudiante, LoginFrame loginFrame) {
         this.estudiante = estudiante;
-        this.matricula = new Matricula("MAT-2026-1", estudiante);
+        this.loginFrame = loginFrame;
         this.matriculaServicio = new MatriculaServicio();
+        this.matricula = matriculaServicio.obtenerOCrearMatricula(estudiante);
         this.cursosAprobados = new ArrayList<>();
         this.seccionesDisponibles = new ArrayList<>(BaseDatosMemoria.listarSecciones());
 
         setTitle("Panel de Matricula - " + estudiante.getNombres());
         setSize(680, 380);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         inicializarComponentes();
         refrescarTabla();
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                loginFrame.setVisible(true);
+            }
+        });
     }
 
     private void inicializarComponentes() {

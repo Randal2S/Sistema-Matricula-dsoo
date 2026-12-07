@@ -55,8 +55,8 @@ public class LoginFrame extends JFrame {
         }
 
         if (usuario instanceof Estudiante) {
-            new EstudianteFrame((Estudiante) usuario).setVisible(true);
-            dispose();
+            new EstudianteFrame((Estudiante) usuario, this).setVisible(true);
+            this.setVisible(false);
         } else {
             JOptionPane.showMessageDialog(this, "Bienvenido, " + usuario.getNombres() + " (" + usuario.getClass().getSimpleName() + ")");
         }

@@ -6,6 +6,7 @@ import com.matricula.modelo.Estudiante;
 import com.matricula.modelo.Horario;
 import com.matricula.modelo.Matricula;
 import com.matricula.modelo.Seccion;
+import com.matricula.repositorio.BaseDatosMemoria;
 import com.matricula.util.ValidadorHorario;
 import java.util.ArrayList;
 import java.util.List;
@@ -76,5 +77,19 @@ public class MatriculaServicio {
         matricula.agregarDetalle(new DetalleMatricula(seccion));
         System.out.println("Matricula exitosa en " + cursoSolicitado.getNombre() + " (" + estudiante.getNombres() + ").");
         return true;
+    }
+
+    public Matricula obtenerOCrearMatricula(Estudiante estudiante) {
+
+        String codigoMatricula = "MAT-2026-1-" + estudiante.getCodigoEstudiante();
+
+        Matricula matricula = BaseDatosMemoria.buscarMatricula(codigoMatricula);
+
+        if (matricula == null) {
+            matricula = new Matricula(codigoMatricula, estudiante);
+            BaseDatosMemoria.guardarMatricula(matricula);
+        }
+
+        return matricula;
     }
 }
