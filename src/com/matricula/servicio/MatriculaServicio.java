@@ -28,7 +28,7 @@ public class MatriculaServicio {
         }
         
         for(DetalleMatricula detalle : matricula.getDetalles()){
-            curso cursoMatriculado = detalle.getSeccion().getCurso();
+            Curso cursoMatriculado = detalle.getSeccion().getCurso();
 
             if(cursoMatriculado != null && 
                cursoMatriculado.getCodigoCurso().equals(cursoSolicitado.getCodigoCurso())){
